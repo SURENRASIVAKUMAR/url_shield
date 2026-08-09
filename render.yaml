@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: urlshield-api
+    env: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker
+    envVars:
+      - key: DATABASE_URL
+        sync: false # Set this in the Render dashboard using your existing database URL
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "30"
+      - key: FRONTEND_URL
+        sync: false # Set this in the Render dashboard after you get the Netlify URL
